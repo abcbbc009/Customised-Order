@@ -1,0 +1,4 @@
+select DISTINCT a.Ac_name,a.city,a.[state]
+from ac_mast a
+where  a.[group] like '%debtors' and a.city <> '' and a.ldeactive<>1
+order by ac_name

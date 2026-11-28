@@ -1,0 +1,1 @@
+select U_VENDOR,rtrim(it_group_name) as it_group_name,U_VDCODE from Item_Group where it_group_name like '6%' and U_VENDOR<>''
