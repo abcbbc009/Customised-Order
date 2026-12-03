@@ -33,6 +33,8 @@
   "mobileTopRow": 18,
   "needsErrorInfo": false,
   "onClick": "{{closeModal(mdl_genorder.name);}}",
+  "originalBottomRow": 85,
+  "originalTopRow": 81,
   "parentId": "6vt2gphpsj",
   "placement": "CENTER",
   "recaptchaType": "V3",

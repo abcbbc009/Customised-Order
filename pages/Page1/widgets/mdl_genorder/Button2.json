@@ -27,6 +27,8 @@
   "mobileRightColumn": 63,
   "mobileTopRow": 18,
   "needsErrorInfo": false,
+  "originalBottomRow": 75,
+  "originalTopRow": 71,
   "parentId": "6vt2gphpsj",
   "placement": "CENTER",
   "recaptchaType": "V3",
