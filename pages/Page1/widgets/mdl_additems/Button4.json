@@ -13,11 +13,17 @@
     },
     {
       "key": "borderRadius"
+    },
+    {
+      "key": "isDisabled"
     }
   ],
   "dynamicPropertyPathList": [
     {
       "key": "onClick"
+    },
+    {
+      "key": "isDisabled"
     }
   ],
   "dynamicTriggerPathList": [
@@ -26,7 +32,7 @@
     }
   ],
   "isDefaultClickDisabled": true,
-  "isDisabled": false,
+  "isDisabled": "{{sel_bomitem.isValid &&\ninpt_bomitqty.text === null ? true : false}}",
   "isLoading": false,
   "isVisible": true,
   "key": "cu5e4mg9et",
@@ -37,7 +43,7 @@
   "mobileRightColumn": 63,
   "mobileTopRow": 18,
   "needsErrorInfo": false,
-  "onClick": "{{showModal(mdl_genorder.name).then(() => {\n  closeModal(mdl_additems.name);\n});\nutils.addRow({\n\trmitems: sel_bomitem.selectedOptionValue,\n\tqty: inpt_bomitqty.text,\n\tFab :\n\t\tBomdetFetch.data.find(a => a.Rmitem?.toLowerCase() === sel_bomitem.selectedOptionValue?.toLowerCase())?.fabric ?? '',\n\tfabqty:\n\t((parseFloat(BomdetFetch.data.find(a => a.Rmitem?.toLowerCase() === sel_bomitem.selectedOptionValue?.toLowerCase())?.fabqty) || 0) * (parseFloat(inpt_bomitqty.text) || 0)).toFixed(1)\n});\nsel_bomitem.setSelectedOption(\"\");\ninpt_bomitqty.setValue(\"\")}}",
+  "onClick": "{{showModal(mdl_genorder.name).then(() => {\n  closeModal(mdl_additems.name);\n});\nutils.addRow({\n\titem: sel_item.selectedOptionValue,\n\trmitems: sel_bomitem.selectedOptionValue,\n\tqty: parseFloat(sel_bomitem.selectedOptionValue.includes(\"Border\")? 8 * inpt_bomitqty.text : inpt_bomitqty.text).toFixed(2),\n\tFab :\n\t\tBomdetFetch.data.find(a => a.Rmitem?.toLowerCase() === sel_bomitem.selectedOptionValue?.toLowerCase())?.fabric.toLowerCase() ?? '',\n\tfabqty:\n\tsel_bomitem.selectedOptionValue.includes(\"Border\") ? '3.00' :\n\t((parseFloat(\n\t\tBomdetFetch.data.find(a => a.Rmitem?.toLowerCase() === sel_bomitem.selectedOptionValue?.toLowerCase())?.fabqty) || 0) * (parseFloat(inpt_bomitqty.text) || 0)).toFixed(2)\n});\nsel_bomitem.setSelectedOption(\"\");\ninpt_bomitqty.setValue(\"\")}}",
   "parentId": "u8rrsw5ya6",
   "placement": "CENTER",
   "recaptchaType": "V3",
