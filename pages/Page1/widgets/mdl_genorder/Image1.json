@@ -1,7 +1,7 @@
 {
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 45,
+  "bottomRow": 41,
   "boxShadow": "none",
   "defaultImage": "",
   "dynamicBindingPathList": [
@@ -33,7 +33,7 @@
   "parentId": "6vt2gphpsj",
   "parentRowSpace": 10,
   "renderMode": "CANVAS",
-  "rightColumn": 62,
+  "rightColumn": 64,
   "topRow": 4,
   "type": "IMAGE_WIDGET",
   "version": 1,

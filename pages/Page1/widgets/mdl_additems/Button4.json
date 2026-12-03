@@ -1,0 +1,54 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 22,
+  "boxShadow": "none",
+  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "buttonStyle": "PRIMARY_BUTTON",
+  "buttonVariant": "PRIMARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "buttonColor"
+    },
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "cu5e4mg9et",
+  "leftColumn": 47,
+  "minWidth": 120,
+  "mobileBottomRow": 22,
+  "mobileLeftColumn": 47,
+  "mobileRightColumn": 63,
+  "mobileTopRow": 18,
+  "needsErrorInfo": false,
+  "onClick": "{{showModal(mdl_genorder.name).then(() => {\n  closeModal(mdl_additems.name);\n});\nutils.addRow({\n\trmitems: sel_bomitem.selectedOptionValue,\n\tqty: inpt_bomitqty.text,\n\tFab :\n\t\tBomdetFetch.data.find(a => a.Rmitem?.toLowerCase() === sel_bomitem.selectedOptionValue?.toLowerCase())?.fabric ?? '',\n\tfabqty:\n\t((parseFloat(BomdetFetch.data.find(a => a.Rmitem?.toLowerCase() === sel_bomitem.selectedOptionValue?.toLowerCase())?.fabqty) || 0) * (parseFloat(inpt_bomitqty.text) || 0)).toFixed(1)\n});\nsel_bomitem.setSelectedOption(\"\");\ninpt_bomitqty.setValue(\"\")}}",
+  "parentId": "u8rrsw5ya6",
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 63,
+  "text": "add",
+  "topRow": 18,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "0jt7f5jp83",
+  "widgetName": "Button4"
+}

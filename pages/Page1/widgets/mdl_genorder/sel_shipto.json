@@ -2,9 +2,9 @@
   "accentColor": "{{appsmith.theme.colors.primaryColor}}",
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 24,
+  "bottomRow": 20,
   "boxShadow": "none",
-  "defaultOptionValue": "{{ ((options, serverSideFiltering) => ( shipto.data.[0]))(sel_shipto.options, sel_shipto.serverSideFiltering) }}",
+  "defaultOptionValue": "{{ ((options, serverSideFiltering) => ( sel_acdata.selectedOptionValue === \"\" || shipto.data.map(a => a.Location_Id)[0] , \"\"))(sel_shipto.options, sel_shipto.serverSideFiltering) }}",
   "dynamicBindingPathList": [
     {
       "key": "accentColor"
@@ -64,7 +64,7 @@
   "rightColumn": 41,
   "serverSideFiltering": false,
   "sourceData": "{{shipto.data}}",
-  "topRow": 20,
+  "topRow": 16,
   "type": "SELECT_WIDGET",
   "version": 1,
   "widgetId": "mj11p21y9a",
