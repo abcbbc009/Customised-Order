@@ -49,5 +49,40 @@ export default {
     return this.rows;
   },
 	
+ getFabricSummary: (data) => {
+    const rows = Array.isArray(data) ? data : [];
 
+    const totals = {};
+
+    rows.forEach(row => {
+      const item = row.Fab || "Unknown";
+      const qty = Number(row.fabqty) || 0;
+
+      totals[item] = (totals[item] || 0) + qty;
+    });
+
+    const roundHalf = value =>
+      Number((Math.round(value * 2) / 2).toFixed(2));
+
+    const fabric = Object.entries(totals).map(
+      ([item, total]) => ({
+        item: item,
+        actualQty: Number(total.toFixed(2)),
+        fabqty: roundHalf(total),
+        unit: "mtr"
+      })
+    );
+
+    const grandTotal = rows.reduce(
+      (sum, row) => sum + (Number(row.fabqty) || 0),
+      0
+    );
+
+    return {
+      fabric: fabric,
+      total: roundHalf(grandTotal),
+      actualTotal: Number(grandTotal.toFixed(2)),
+      count: fabric.length
+    };
+  }
 }

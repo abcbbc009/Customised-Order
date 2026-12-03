@@ -1,14 +1,14 @@
 {
   "animateLoading": true,
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-  "bottomRow": 270,
+  "bottomRow": 230,
   "boxShadow": "none",
   "canEscapeKeyClose": true,
   "canOutsideClickClose": false,
   "children": [
     {
       "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
-      "bottomRow": 260,
+      "bottomRow": 220,
       "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
       "canExtend": true,
       "detachFromLayout": true,
@@ -63,20 +63,22 @@
       "key": "onClose"
     }
   ],
-  "height": 260,
+  "height": 220,
   "isCanvas": true,
   "isLoading": false,
   "key": "2uhc16xjwd",
   "leftColumn": 0,
   "maxDynamicHeight": 9000,
-  "minDynamicHeight": 24,
-  "minHeight": 260,
+  "minDynamicHeight": 10,
+  "minHeight": 240,
   "mobileBottomRow": 34,
   "mobileLeftColumn": 0,
   "mobileRightColumn": 15,
   "mobileTopRow": 10,
   "needsErrorInfo": false,
   "onClose": "{{showModal(mdl_genorder.name);}}",
+  "originalBottomRow": 250,
+  "originalTopRow": 10,
   "parentColumnSpace": 14.03125,
   "parentId": "0",
   "parentRowSpace": 10,
@@ -88,5 +90,5 @@
   "version": 2,
   "widgetId": "h5elogli85",
   "widgetName": "mdl_editrow",
-  "width": 456
+  "width": 734
 }

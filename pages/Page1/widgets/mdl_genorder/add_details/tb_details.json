@@ -445,7 +445,7 @@
   "serverSidePaginationEnabled": false,
   "tableData": "{{utils.rows}}",
   "textSize": "0.875rem",
-  "topRow": 4,
+  "topRow": 0,
   "totalRecordsCount": "",
   "type": "TABLE_WIDGET_V2",
   "version": 2,
