@@ -40,9 +40,10 @@
     "qty",
     "Fab",
     "fabqty",
-    "item"
+    "item",
+    "instruct"
   ],
-  "columnUpdatedAt": 1796297956056,
+  "columnUpdatedAt": 1796541402641,
   "columnWidthMap": {
     "Fab": 203,
     "customColumn1": 60,
@@ -107,6 +108,9 @@
     },
     {
       "key": "tableData"
+    },
+    {
+      "key": "primaryColumns.instruct.computedValue"
     }
   ],
   "dynamicHeight": "FIXED",
@@ -293,6 +297,41 @@
       "label": "fabqty",
       "notation": "standard",
       "originalId": "fabqty",
+      "sticky": "",
+      "textColor": "",
+      "textSize": "0.875rem",
+      "thousandSeparator": true,
+      "validation": {},
+      "verticalAlignment": "CENTER",
+      "width": 150
+    },
+    "instruct": {
+      "alias": "instruct",
+      "allowCellWrapping": false,
+      "allowHeaderWrapping": false,
+      "allowSameOptionsInNewRow": true,
+      "cellBackground": "",
+      "columnType": "text",
+      "computedValue": "{{(() => { const tableData = tb_details.processedTableData || []; return tableData.length > 0 ? tableData.map((currentRow, currentIndex) => (currentRow[\"instruct\"])) : instruct })()}}",
+      "currencyCode": "USD",
+      "decimals": 0,
+      "enableFilter": true,
+      "enableSort": true,
+      "fontStyle": "",
+      "horizontalAlignment": "LEFT",
+      "id": "instruct",
+      "index": 6,
+      "isCellEditable": false,
+      "isCellVisible": true,
+      "isDerived": false,
+      "isDisabled": false,
+      "isDiscardVisible": true,
+      "isEditable": false,
+      "isSaveVisible": true,
+      "isVisible": true,
+      "label": "instruct",
+      "notation": "standard",
+      "originalId": "instruct",
       "sticky": "",
       "textColor": "",
       "textSize": "0.875rem",

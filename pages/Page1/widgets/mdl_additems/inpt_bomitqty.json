@@ -56,7 +56,7 @@
   "renderMode": "CANVAS",
   "resetOnSubmit": true,
   "responsiveBehavior": "fill",
-  "rightColumn": 55,
+  "rightColumn": 64,
   "shouldAllowAutofill": false,
   "showStepArrows": false,
   "topRow": 9,

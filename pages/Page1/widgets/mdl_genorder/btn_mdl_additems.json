@@ -50,7 +50,7 @@
   "renderMode": "CANVAS",
   "resetFormOnClick": false,
   "responsiveBehavior": "hug",
-  "rightColumn": 34,
+  "rightColumn": 28,
   "text": "Add Items",
   "topRow": 20,
   "type": "BUTTON_WIDGET",

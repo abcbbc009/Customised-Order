@@ -51,7 +51,7 @@
   "placeholderText": "Select Semi-Finished Item",
   "renderMode": "CANVAS",
   "responsiveBehavior": "fill",
-  "rightColumn": 55,
+  "rightColumn": 64,
   "serverSideFiltering": false,
   "sourceData": "{{BomdetFetch.data}}",
   "topRow": 5,
