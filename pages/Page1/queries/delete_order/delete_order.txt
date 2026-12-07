@@ -1,0 +1,3 @@
+delete from orderarraystorage where orderid = {{OrderData.triggeredRow.orderid || ''}};
+delete from orderlogs where orderid = {{OrderData.triggeredRow.orderid || ''}};
+delete from ordermaster where orderid = {{OrderData.triggeredRow.orderid || ''}};
