@@ -1,0 +1,4 @@
+select rtrim(a.Rmitem) as Rmitem,itemqty=a.Rmqty,i.it_desc as fabric,fabqty=b.Rmqty  from Bomdet a
+left join bomdet b on a.Bomid=b.Bomid and a.Rmitem=b.U_SFGIT and b.isbom=0
+left join it_mast i on i.it_code=b.RmitemId
+where a.Bomid in (select bomid from bomhead where item like {{sel_item.selectedOptionValue.replace(" (Stitch)","")}}) and a.isbom=1

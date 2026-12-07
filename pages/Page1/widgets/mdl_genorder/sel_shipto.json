@@ -1,0 +1,72 @@
+{
+  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 16,
+  "boxShadow": "none",
+  "defaultOptionValue": "{{ ((options, serverSideFiltering) => ( sel_acdata.selectedOptionValue === \"\" || shipto.data.map(a => a.Location_Id)[0] , \"\"))(sel_shipto.options, sel_shipto.serverSideFiltering) }}",
+  "dynamicBindingPathList": [
+    {
+      "key": "accentColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "sourceData"
+    },
+    {
+      "key": "defaultOptionValue"
+    }
+  ],
+  "dynamicHeight": "FIXED",
+  "dynamicPropertyPathList": [
+    {
+      "key": "sourceData"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onDropdownOpen"
+    }
+  ],
+  "isDisabled": false,
+  "isFilterable": true,
+  "isLoading": false,
+  "isRequired": false,
+  "isVisible": true,
+  "key": "4deo1133gc",
+  "labelAlignment": "left",
+  "labelPosition": "Left",
+  "labelText": "Shipto",
+  "labelTextSize": "0.875rem",
+  "labelWidth": "6",
+  "leftColumn": 23,
+  "maxDynamicHeight": 9000,
+  "minDynamicHeight": 4,
+  "minWidth": 450,
+  "mobileBottomRow": 34,
+  "mobileLeftColumn": 1,
+  "mobileRightColumn": 21,
+  "mobileTopRow": 27,
+  "needsErrorInfo": false,
+  "onDropdownOpen": "",
+  "optionLabel": "Location_Id",
+  "optionValue": "Location_Id",
+  "originalBottomRow": 20,
+  "originalTopRow": 16,
+  "parentColumnSpace": 12.625,
+  "parentId": "6vt2gphpsj",
+  "parentRowSpace": 10,
+  "placeholderText": "Select Delivery Location",
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 41,
+  "serverSideFiltering": false,
+  "sourceData": "{{shipto.data}}",
+  "topRow": 12,
+  "type": "SELECT_WIDGET",
+  "version": 1,
+  "widgetId": "mj11p21y9a",
+  "widgetName": "sel_shipto"
+}

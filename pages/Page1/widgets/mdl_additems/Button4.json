@@ -1,0 +1,62 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 25,
+  "boxShadow": "none",
+  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "buttonStyle": "PRIMARY_BUTTON",
+  "buttonVariant": "PRIMARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "buttonColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": "{{sel_bomitem.isValid &&\ninpt_bomitqty.text === null ? true : false}}",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "cu5e4mg9et",
+  "leftColumn": 45,
+  "minWidth": 120,
+  "mobileBottomRow": 22,
+  "mobileLeftColumn": 47,
+  "mobileRightColumn": 63,
+  "mobileTopRow": 18,
+  "needsErrorInfo": false,
+  "onClick": "{{showModal(mdl_genorder.name).then(() => {\n  closeModal(mdl_additems.name);\n});\nutils.addRow({\n\titem: sel_item.selectedOptionValue,\n\trmitems: sel_bomitem.selectedOptionValue,\n\tqty: parseFloat(sel_bomitem.selectedOptionValue.includes(\"Border\")? 8 * inpt_bomitqty.text : inpt_bomitqty.text).toFixed(2),\n\tinstruct : inpt_instruct.text,\n\tFab :\n\t\tBomdetFetch.data.find(a => a.Rmitem?.toLowerCase() === sel_bomitem.selectedOptionValue?.toLowerCase())?.fabric.toLowerCase() ?? '',\n\tfabqty:\n    sel_bomitem.selectedOptionValue.includes(\"Border\") ? '3.00' :\n    (\n        Math.round(\n            (\n                (parseFloat(\n                    BomdetFetch.data.find(\n                        a => a.Rmitem?.toLowerCase() ===\n                        sel_bomitem.selectedOptionValue?.toLowerCase()\n                    )?.fabqty\n                ) || 0) *\n                (parseFloat(inpt_bomitqty.text) || 0)\n            ) * 2\n        ) / 2\n    ).toFixed(2)\n});\nsel_bomitem.setSelectedOption(\"\");\ninpt_bomitqty.setValue(\"\");\ninpt_instruct.setValue(\"\")}}",
+  "originalBottomRow": 25,
+  "originalTopRow": 21,
+  "parentId": "u8rrsw5ya6",
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 64,
+  "text": "add",
+  "topRow": 21,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "0jt7f5jp83",
+  "widgetName": "Button4"
+}

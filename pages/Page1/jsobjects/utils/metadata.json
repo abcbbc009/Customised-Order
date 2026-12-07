@@ -1,0 +1,16 @@
+{
+  "gitSyncId": "6b098082f726c90d9cf7283c_f60d6336-6fe3-45b5-847f-0a11d9f32fab",
+  "id": "Page1_utils",
+  "unpublishedCollection": {
+    "name": "utils",
+    "pageId": "Page1",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "rows",
+        "value": "[]"
+      }
+    ]
+  }
+}

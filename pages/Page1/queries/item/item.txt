@@ -1,0 +1,1 @@
+select rtrim(it_name) as it_name from it_mast where [group]={{sel_group.selectedOptionValue}} and [type]='Finished' and ldeactive=0

@@ -1,0 +1,2 @@
+select Location_Id from shipto where Ac_name={{sel_acdata.selectedOptionValue}}
+order by Location_Id

@@ -1,0 +1,41 @@
+BEGIN TRANSACTION;
+SET IDENTITY_INSERT dbo.OrderMaster ON;
+insert into ordermaster (orderid, orderno, orderdt, orderexpire, custname, shipto, [group], item, vendor, orderstats)
+VALUES (
+	'{{inpt_orderid.text.trim()}}',
+	'{{inpt_ordernum.text}}',
+	'{{pick_date.selectedDate}}',
+	'{{pick_dateCopy.selectedDate}}',
+	'{{sel_acdata.selectedOptionValue}}',
+	'{{sel_shipto.selectedOptionValue}}',
+	'{{sel_group.selectedOptionValue}}',
+	'{{sel_bomitem.selectedOptionValue}}',
+	'{{inpt_vendor.text}}',
+	'Running'
+);
+
+SET IDENTITY_INSERT dbo.OrderMaster OFF;
+
+SET IDENTITY_INSERT dbo.OrderArrayStorage ON;
+
+insert into OrderArrayStorage (orderid, orderno, details)
+VALUES(
+	'{{inpt_orderid.text.trim()}}',
+	'{{inpt_ordernum.text}}',
+	'{{JSON.stringify(tb_details.tableData)}}'
+);
+
+SET IDENTITY_INSERT dbo.OrderArrayStorage OFF;
+
+SET IDENTITY_INSERT dbo.orderlogs ON;
+
+Insert into orderlogs (orderid, orderno, amendt, logs)
+VALUES (
+	'{{inpt_orderid.text.trim()}}',
+	'{{inpt_ordernum.text}}',
+	'{{moment().format('YYYY-MM-DD HH:mm:ss')}}',
+	'Running'
+)
+
+SET IDENTITY_INSERT dbo.orderlogs OFF;
+commit;
