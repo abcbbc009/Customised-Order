@@ -1,1 +1,1 @@
-SELECT * FROM dbo.CustOrderData
+SELECT * FROM dbo.OrderMaster

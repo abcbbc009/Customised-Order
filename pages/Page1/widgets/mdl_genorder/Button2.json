@@ -15,6 +15,11 @@
       "key": "borderRadius"
     }
   ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
   "isDefaultClickDisabled": true,
   "isDisabled": false,
   "isLoading": false,
@@ -27,6 +32,7 @@
   "mobileRightColumn": 63,
   "mobileTopRow": 18,
   "needsErrorInfo": false,
+  "onClick": "{{insert_orderdata.run().then(() => {\n  showAlert('Order Booked as ' + inpt_ordernum.text + '.', 'success');\n  read_Orderdata.run();\n  resetWidget(\"tb_details\", true);\n}).catch(() => {\n  showAlert('error occured.', 'error');\n});}}",
   "originalBottomRow": 66,
   "originalTopRow": 62,
   "parentId": "6vt2gphpsj",
