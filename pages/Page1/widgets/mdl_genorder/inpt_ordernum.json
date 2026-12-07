@@ -5,7 +5,7 @@
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "bottomRow": 8,
   "boxShadow": "none",
-  "defaultText": "{{'CO-'+OrderData.totalRecordsCount+1}}",
+  "defaultText": "{{\n  \"CO-\" + String(read_Orderdata.data.length + 1).padStart(4, '0')\n}}",
   "dynamicBindingPathList": [
     {
       "key": "accentColor"

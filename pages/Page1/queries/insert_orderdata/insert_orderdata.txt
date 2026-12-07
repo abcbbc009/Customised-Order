@@ -1,6 +1,6 @@
 BEGIN TRANSACTION;
 SET IDENTITY_INSERT dbo.OrderMaster ON;
-insert into ordermaster (orderid, orderno, orderdt, orderexpire, custname, shipto, [group], item, vendor, orderstats)
+insert into ordermaster (orderid, orderno, orderdt, orderexpire, custname, shipto, [group], vendor, orderstats,username)
 VALUES (
 	'{{inpt_orderid.text.trim()}}',
 	'{{inpt_ordernum.text}}',
@@ -9,9 +9,9 @@ VALUES (
 	'{{sel_acdata.selectedOptionValue}}',
 	'{{sel_shipto.selectedOptionValue}}',
 	'{{sel_group.selectedOptionValue}}',
-	'{{sel_bomitem.selectedOptionValue}}',
 	'{{inpt_vendor.text}}',
-	'Running'
+	'Running',
+	'{{appsmith.user.email.trim()}}'
 );
 
 SET IDENTITY_INSERT dbo.OrderMaster OFF;
