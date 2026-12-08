@@ -5,7 +5,7 @@
   "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
   "bottomRow": 8,
   "boxShadow": "none",
-  "defaultText": "{{read_Orderdata.data.length+1}}",
+  "defaultText": "{{\n  (Math.max(\n    0,\n    ...(read_Orderdata.data || []).map(row => Number(row.orderid) || 0)\n  ) + 1)\n}}",
   "dynamicBindingPathList": [
     {
       "key": "accentColor"
