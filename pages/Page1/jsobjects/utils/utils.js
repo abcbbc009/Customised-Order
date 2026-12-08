@@ -1,88 +1,114 @@
 export default {
 	rows: [],
 
-  getRows() {
-    return this.rows;
-  },
+	getRows() {
+		return this.rows;
+	},
 
 	genrowid(row) {
 		const nextid = this.rows.length + 1;
-    this.rows = [...this.rows,
+		this.rows = [...this.rows,
 								 {
-									rowid:nextid,
-									...row
-		}];
+									 rowid:nextid,
+									 ...row
+								 }];
 	},
-	
-  addRow(newRow) {
-		const nextid = this.rows.length + 1;
-    this.rows = [...this.rows,
-								 {
-									rowid:nextid,
-									
-									...newRow
-		}];
-   		
-	//	input_count.setValue("");
-	
-		return this.rows
-  },
 
-  clearRows() {
+	addRow(newRow) {
+		const nextid = this.rows.length + 1;
+		this.rows = [...this.rows,
+								 {
+									 rowid:nextid,
+
+									 ...newRow
+								 }];
+
+		//	input_count.setValue("");
+
+		return this.rows
+	},
+
+	clearRows() {
 		//entry_ty.text === "AR" ? insert_ar.run() : insert_ir.run()
 		this.rows = [];
-    return this.rows
-  },
+		return this.rows
+	},
+
+	updateRow(rowid, updatedData) {
+		this.rows = this.rows.map(row => 
+															row.rowid === rowid 
+															? { ...row, ...updatedData }
+															: row
+														 );
+		return this.rows
+	},
+
+	// Delete row by ItemRowId
+	deleteRow(rowId) {
+		this.rows = this.rows.filter(row => row.rowid !== rowId);
+		return this.rows;
+	},
+
+	getFabricSummary: (data) => {
+		const rows = Array.isArray(data) ? data : [];
+
+		const totals = {};
+
+		rows.forEach(row => {
+			const item = row.Fab || "Unknown";
+			const qty = Number(row.fabqty) || 0;
+
+			totals[item] = (totals[item] || 0) + qty;
+		});
+
+		const roundHalf = value =>
+		Number((Math.round(value * 2) / 2).toFixed(2));
+
+		const fabric = Object.entries(totals).map(
+			([item, total]) => ({
+				item: item,
+				actualQty: Number(total.toFixed(2)),
+				fabqty: roundHalf(total),
+				unit: "mtr"
+			})
+		);
+
+		const grandTotal = rows.reduce(
+			(sum, row) => sum + (Number(row.fabqty) || 0),
+			0
+		);
+
+		return {
+			fabric: fabric,
+			total: roundHalf(grandTotal),
+			actualTotal: Number(grandTotal.toFixed(2)),
+			count: fabric.length
+		};
+	},
+
+	properCase: (text) => {
+		return (text || "")
+			.toLowerCase()
+			.replace(/\b\w/g, char => char.toUpperCase());
+	},
+
 	
-	 updateRow(rowid, updatedData) {
-    this.rows = this.rows.map(row => 
-      row.rowid === rowid 
-        ? { ...row, ...updatedData }
-        : row
-    );
-    return this.rows
-  },
+beautifyItems: (data) => {
+  const rows = typeof data === "string" ? JSON.parse(data) : data;
 
-  // Delete row by ItemRowId
-  deleteRow(rowId) {
-    this.rows = this.rows.filter(row => row.rowid !== rowId);
-    return this.rows;
-  },
-	
- getFabricSummary: (data) => {
-    const rows = Array.isArray(data) ? data : [];
+  return (rows || []).map(row =>
+    `**${row.item || ""}**
 
-    const totals = {};
+**SFG Item:** ${row.rmitems || ""}
 
-    rows.forEach(row => {
-      const item = row.Fab || "Unknown";
-      const qty = Number(row.fabqty) || 0;
+**Qty:** ${row.qty || "0.00"}
 
-      totals[item] = (totals[item] || 0) + qty;
-    });
+**Fabric:** ${row.Fab || ""}
 
-    const roundHalf = value =>
-      Number((Math.round(value * 2) / 2).toFixed(2));
+**Fabric Qty:** ${row.fabqty || "0.00"} mtr
 
-    const fabric = Object.entries(totals).map(
-      ([item, total]) => ({
-        item: item,
-        actualQty: Number(total.toFixed(2)),
-        fabqty: roundHalf(total),
-        unit: "mtr"
-      })
-    );
+**Instruction:** ${row.instruct || ""}`
+  ).join("\n\n--------------------\n\n");
+}
 
-    const grandTotal = rows.reduce(
-      (sum, row) => sum + (Number(row.fabqty) || 0),
-      0
-    );
-
-    return {
-      fabric: fabric,
-      total: roundHalf(grandTotal),
-      actualTotal: Number(grandTotal.toFixed(2)),
-      count: fabric.length
-    };
-  }
 }

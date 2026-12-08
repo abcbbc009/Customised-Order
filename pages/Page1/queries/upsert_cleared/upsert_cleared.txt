@@ -1,0 +1,15 @@
+Begin transaction;
+update ordermaster set orderstats='Cleared' where orderid={{OrderData.triggeredRow.orderid}} and orderno={{OrderData.triggeredRow.orderno}};
+
+SET IDENTITY_INSERT dbo.orderlogs ON;
+
+Insert into orderlogs (orderid, orderno, amendt, logs)
+VALUES (
+	'{{OrderData.triggeredRow.orderid}}',
+	'{{OrderData.triggeredRow.orderno}}',
+	'{{moment().format('YYYY-MM-DD HH:mm:ss')}}',
+	'Cleared'
+)
+
+SET IDENTITY_INSERT dbo.orderlogs OFF;
+commit;
